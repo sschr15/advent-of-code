@@ -62,7 +62,7 @@ object SolutionTimer {
             }
 
             System.setOut(out)
-            for ((day, result) in results.toSortedMap()) {
+            for ([day, result] in results.toSortedMap()) {
                 println("Day $day:")
                 println(result)
             }

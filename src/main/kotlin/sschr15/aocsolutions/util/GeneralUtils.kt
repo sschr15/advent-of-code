@@ -467,8 +467,8 @@ inline fun <A, B, C, R> RecursiveCaller<Triple<A, B, C>, R>.recurse(a: A, b: B, 
 inline operator fun <A, B, R> ((Pair<A, B>) -> R).invoke(a: A, b: B) = invoke(a to b)
 inline operator fun <A, B, C, R> ((Triple<A, B, C>) -> R).invoke(a: A, b: B, c: C) = invoke(Triple(a, b, c))
 
-inline fun <A, B, R> memoized(crossinline f: RecursiveCaller<Pair<A, B>, R>.(A, B) -> R): (Pair<A, B>) -> R = memoized { (a, b) -> f(a, b) }
-inline fun <A, B, C, R> memoized(crossinline f: RecursiveCaller<Triple<A, B, C>, R>.(A, B, C) -> R): (Triple<A, B, C>) -> R = memoized { (a, b, c) -> f(a, b, c) }
+inline fun <A, B, R> memoized(crossinline f: RecursiveCaller<Pair<A, B>, R>.(A, B) -> R): (Pair<A, B>) -> R = memoized { [a, b] -> f(a, b) }
+inline fun <A, B, C, R> memoized(crossinline f: RecursiveCaller<Triple<A, B, C>, R>.(A, B, C) -> R): (Triple<A, B, C>) -> R = memoized { [a, b, c] -> f(a, b, c) }
 
 infix fun <A, B, C> Pair<A, B>.and(c: C) = Triple(first, second, c)
 

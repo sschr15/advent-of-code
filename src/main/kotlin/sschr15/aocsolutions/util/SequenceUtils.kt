@@ -20,7 +20,7 @@ inline fun Sequence<Double>.mul() = fold(1.0) { acc, i -> acc * i }
 inline fun Sequence<BigInteger>.mul() = fold(1.toBigInteger()) { acc, i -> acc * i }
 inline fun Sequence<BigDecimal>.mul() = fold(1.toBigDecimal()) { acc, i -> acc * i }
 
-inline fun <T> Sequence<T>.allEqual() = windowed(2).all { (a, b) -> a == b }
+inline fun <T> Sequence<T>.allEqual() = windowed(2).all { [a, b] -> a == b }
 
 inline fun <T> Sequence<T>.repeat(n: Int): Sequence<T> {
     return sequence {

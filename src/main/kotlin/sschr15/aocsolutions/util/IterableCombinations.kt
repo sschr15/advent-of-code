@@ -4,8 +4,8 @@ package sschr15.aocsolutions.util
 @JvmName("sumOfIndexedInts")
 inline fun <T> Iterable<T>.sumOfIndexed(selector: (index: Int, T) -> Int): Int {
     var sum = 0
-    for ((index, element) in this.withIndex()) {
-        sum += selector(index, element)
+    for ((index, value) in this.withIndex()) {
+        sum += selector(index, value)
     }
     return sum
 }
@@ -14,8 +14,8 @@ inline fun <T> Iterable<T>.sumOfIndexed(selector: (index: Int, T) -> Int): Int {
 @JvmName("sumOfIndexedLongs")
 inline fun <T> Iterable<T>.sumOfIndexed(selector: (index: Int, T) -> Long): Long {
     var sum = 0L
-    for ((index, element) in this.withIndex()) {
-        sum += selector(index, element)
+    for ((index, value) in this.withIndex()) {
+        sum += selector(index, value)
     }
     return sum
 }
@@ -24,8 +24,8 @@ inline fun <T> Iterable<T>.sumOfIndexed(selector: (index: Int, T) -> Long): Long
 @JvmName("sumOfIndexedFloats")
 inline fun <T> Iterable<T>.sumOfIndexed(selector: (index: Int, T) -> Float): Float {
     var sum = 0f
-    for ((index, element) in this.withIndex()) {
-        sum += selector(index, element)
+    for ((index, value) in this.withIndex()) {
+        sum += selector(index, value)
     }
     return sum
 }
@@ -34,8 +34,8 @@ inline fun <T> Iterable<T>.sumOfIndexed(selector: (index: Int, T) -> Float): Flo
 @JvmName("sumOfIndexedDoubles")
 inline fun <T> Iterable<T>.sumOfIndexed(selector: (index: Int, T) -> Double): Double {
     var sum = 0.0
-    for ((index, element) in this.withIndex()) {
-        sum += selector(index, element)
+    for ((index, value) in this.withIndex()) {
+        sum += selector(index, value)
     }
     return sum
 }

@@ -22,12 +22,12 @@ fun <T> dijkstra(
     costs.put(start, 0)
 
     while (queue.isNotEmpty()) {
-        val (current, currentCost) = queue.poll()
-        if (current in visited) continue
-        visited.add(current)
+        val (value, cost) = queue.poll()
+        if (value in visited) continue
+        visited.add(value)
 
-        for (neighbor in getNeighbors(current)) {
-            val newCost = currentCost + getCost(neighbor)
+        for (neighbor in getNeighbors(value)) {
+            val newCost = cost + getCost(neighbor)
             if (newCost < costs.getOrDefault(neighbor as Any, Int.MAX_VALUE)) {
                 costs.put(neighbor, newCost)
                 queue.add(Node(neighbor, newCost))
@@ -56,14 +56,14 @@ fun <T> dijkstra(
     costs.put(start, 0)
 
     while (queue.isNotEmpty()) {
-        val (current, currentCost) = queue.poll()
-        if (current in visited) continue
-        visited.add(current)
+        val (value, cost) = queue.poll()
+        if (value in visited) continue
+        visited.add(value)
 
-        if (abort(current, currentCost)) return costs
+        if (abort(value, cost)) return costs
 
-        for (neighbor in getNeighbors(current)) {
-            val newCost = currentCost + getCost(neighbor)
+        for (neighbor in getNeighbors(value)) {
+            val newCost = cost + getCost(neighbor)
             if (newCost < costs.getOrDefault(neighbor as Any, Int.MAX_VALUE)) {
                 costs.put(neighbor, newCost)
                 queue.add(NodeInAbort(neighbor, newCost))
@@ -96,7 +96,7 @@ fun shoelace(points: List<BigPoint>): Long {
     }
     sum += points.last().first * points.first().second
     sum -= points.last().second * points.first().first
-    return if (sum < 0) sum * -1 else sum
+    return if (sum < 0) sum * -1L else sum
 }
 
 @JvmName("shoelaceOhNoItIsCatastrophicallyLarge")

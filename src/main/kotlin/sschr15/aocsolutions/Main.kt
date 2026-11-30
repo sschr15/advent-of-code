@@ -68,8 +68,8 @@ fun main() {
             System.setOut(originalOut)
 
             // combine all ByteArrays in `output` into the print stream
-            outputs.toList().sortedBy { it.first }.forEach { (_, output) ->
-                println(output.toString(Charsets.UTF_8))
+            outputs.toList().sortedBy { (first) -> first }.forEach { (second) ->
+                println(second.toString(Charsets.UTF_8))
             }
 
             if (anythingFailed) {
@@ -90,6 +90,7 @@ private fun failure(t: Throwable, day: Int) {
 val outputs = mutableMapOf<Int, ByteArray>()
 val threads = mutableListOf<Thread>()
 
+@IgnorableReturnValue
 private fun runCatching(day: Int, block: () -> Unit) = Thread({
     runCatching(block).onFailure { failure(it, day) }
 

@@ -24,7 +24,7 @@ fun <K, V> Map<K, V>.solid(default: V): SolidMap<K, V> = SolidMap(this) { defaul
 fun <K, V> Map<K, V>.solid(default: (K) -> V): SolidMap<K, V> = SolidMap(this, default)
 
 inline fun <K, V> Map<K, MutableList<V>>.removeAll(value: V) {
-    this.forEach { (_, list) ->
+    this.forEach { [_, list] ->
         list.removeAll { it == value }
     }
 }
@@ -235,9 +235,9 @@ class MaxStatesSet<T> private constructor(
     private val currentState: BitSet
 ) : MutableSet<T> {
     constructor(states: Set<T>) : this(Object2IntOpenHashMap(states.size, 0.99f), arrayOfNulls<Any?>(states.size) as Array<T>, BitSet()) {
-        for ((i, state) in states.withIndex()) {
-            statesToBits.put(state, i)
-            statesArray[i] = state
+        for ((index, value) in states.withIndex()) {
+            statesToBits.put(value, index)
+            statesArray[index] = value
         }
     }
 
@@ -457,10 +457,10 @@ inline fun List<Int>.indexOfMin(): Int {
 
     var min = Int.MAX_VALUE
     var minIndex = -1
-    for ((i, value) in this.withIndex()) {
+    for ((index, value) in this.withIndex()) {
         if (value < min) {
             min = value
-            minIndex = i
+            minIndex = index
         }
     }
     if (minIndex == -1) return 0 // All values are Int.MAX_VALUE
@@ -474,10 +474,10 @@ inline fun List<Long>.indexOfMin(): Int {
 
     var min = Long.MAX_VALUE
     var minIndex = -1
-    for ((i, value) in this.withIndex()) {
+    for ((index, value) in this.withIndex()) {
         if (value < min) {
             min = value
-            minIndex = i
+            minIndex = index
         }
     }
     if (minIndex == -1) return 0
@@ -491,10 +491,10 @@ inline fun List<Float>.indexOfMin(): Int {
 
     var min = Float.POSITIVE_INFINITY
     var minIndex = -1
-    for ((i, value) in this.withIndex()) {
+    for ((index, value) in this.withIndex()) {
         if (value < min) {
             min = value
-            minIndex = i
+            minIndex = index
         }
     }
     if (minIndex == -1) return 0
@@ -508,10 +508,10 @@ inline fun List<Double>.indexOfMin(): Int {
 
     var min = Double.POSITIVE_INFINITY
     var minIndex = -1
-    for ((i, value) in this.withIndex()) {
+    for ((index, value) in this.withIndex()) {
         if (value < min) {
             min = value
-            minIndex = i
+            minIndex = index
         }
     }
     if (minIndex == -1) return 0
@@ -524,10 +524,10 @@ inline fun List<Int>.indexOfMax(): Int {
 
     var max = Int.MIN_VALUE
     var maxIndex = -1
-    for ((i, value) in this.withIndex()) {
+    for ((index, value) in this.withIndex()) {
         if (value > max) {
             max = value
-            maxIndex = i
+            maxIndex = index
         }
     }
     if (maxIndex == -1) return 0
@@ -541,10 +541,10 @@ inline fun List<Long>.indexOfMax(): Int {
 
     var max = Long.MIN_VALUE
     var maxIndex = -1
-    for ((i, value) in this.withIndex()) {
+    for ((index, value) in this.withIndex()) {
         if (value > max) {
             max = value
-            maxIndex = i
+            maxIndex = index
         }
     }
     if (maxIndex == -1) return 0
@@ -558,10 +558,10 @@ inline fun List<Float>.indexOfMax(): Int {
 
     var max = Float.NEGATIVE_INFINITY
     var maxIndex = -1
-    for ((i, value) in this.withIndex()) {
+    for ((index, value) in this.withIndex()) {
         if (value > max) {
             max = value
-            maxIndex = i
+            maxIndex = index
         }
     }
     if (maxIndex == -1) return 0
@@ -575,10 +575,10 @@ inline fun List<Double>.indexOfMax(): Int {
 
     var max = Double.NEGATIVE_INFINITY
     var maxIndex = -1
-    for ((i, value) in this.withIndex()) {
+    for ((index, value) in this.withIndex()) {
         if (value > max) {
             max = value
-            maxIndex = i
+            maxIndex = index
         }
     }
     if (maxIndex == -1) return 0

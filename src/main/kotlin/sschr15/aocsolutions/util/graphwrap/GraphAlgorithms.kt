@@ -646,7 +646,7 @@ fun <T, E> JGraph<T, E>.predictLink(
 fun <T, E> JGraph<T, E>.predictLinks(
     vararg pairs: Pair<T, T>
 ): List<Triple<T, T, Double>> = CommonNeighborsLinkPrediction(this)
-    .predict(pairs.map { (a, b) -> JPair(a, b) })
+    .predict(pairs.map { (first, second) -> JPair(first, second) })
     .map { Triple(it.first, it.second, it.third) }
 
 /**
@@ -667,7 +667,7 @@ fun <T, E> JGraph<T, E>.predictLinks(
     val algo = algorithm.java.getConstructor(Graph::class.java).newInstance(this)
     algo as LinkPredictionAlgorithm<T, E>
     return algo
-        .predict(pairs.map { (a, b) -> JPair(a, b) })
+        .predict(pairs.map { (first, second) -> JPair(first, second) })
         .map { Triple(it.first, it.second, it.third) }
 }
 

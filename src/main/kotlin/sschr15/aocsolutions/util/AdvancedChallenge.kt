@@ -36,8 +36,8 @@ object AdvancedChallenge {
                 callsInPlace(block, EXACTLY_ONCE)
             }
             val part = ChallengePart(inputLines)
-            val (result, duration) = measureTimedValue { part.block() }
-            val finalResult = part._res ?: result
+            val (value, duration) = measureTimedValue { part.block() }
+            val finalResult = part._res ?: value
             println("Part 1: $finalResult (calculated in $duration)")
             copyToClipboard(finalResult.toString(), _test)
         }
@@ -47,8 +47,8 @@ object AdvancedChallenge {
                 callsInPlace(block, EXACTLY_ONCE)
             }
             val part = ChallengePart(inputLines)
-            val (result, duration) = measureTimedValue { part.block() }
-            val finalResult = part._res ?: result
+            val (value, duration) = measureTimedValue { part.block() }
+            val finalResult = part._res ?: value
             if (finalResult != "Some other result" && finalResult != Unit) {
                 println("Part 2: $finalResult (calculated in $duration)")
                 copyToClipboard(finalResult.toString(), _test)

@@ -256,8 +256,8 @@ data class Line(val start: Point, val end: Point) : Iterable<Point> {
             val max = kotlin.math.max(start.x, end.x)
             (min..max)
                 .map { it to it * slope + yIntercept }
-                .filter { (_, y) -> y.roundToInt().toDouble() == y }
-                .map { (x, y) -> Point(x, y.roundToInt()) }
+                .filter { [_, y] -> y.roundToInt().toDouble() == y }
+                .map { [x, y] -> Point(x, y.roundToInt()) }
         } else {
             // vertical line
             val min = kotlin.math.min(start.y, end.y)

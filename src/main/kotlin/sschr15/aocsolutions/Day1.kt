@@ -11,25 +11,10 @@ object Day1 : Challenge {
 //        test()
 
         part1 {
-            inputLines.runningFold(50) { prev, line ->
-                val dir = if (line.first() == 'R') 1 else -1
-                val amount = line.drop(1).toInt()
-                (prev + dir * amount) mod 100
-            }.count { it == 0 }
+            //TODO
         }
         part2 {
-            var dial = 50
-            var zeroes = 0
-            for (line in inputLines) {
-                val dir = if (line.first() == 'R') 1 else -1
-                val amount = line.drop(1).toInt()
-
-                repeat(amount) {
-                    dial = (dial + dir) mod 100
-                    zeroes += if (dial == 0) 1 else 0
-                }
-            }
-            zeroes
+            //TODO
         }
     }
 

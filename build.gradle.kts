@@ -7,9 +7,9 @@ plugins {
     java
     // if kotlin is so good why isn't there a kotlin 2
     // oh, it's here
-    kotlin("jvm") version "2.2.20"
-    kotlin("plugin.power-assert") version "2.2.20"
-    id("com.sschr15.chekt") version "0.2.0"
+    kotlin("jvm") version "2.5.0-RC2"
+    kotlin("plugin.power-assert") version "2.5.0-RC2"
+    id("com.sschr15.chekt") version "0.3.2"
     application
 }
 
@@ -22,7 +22,7 @@ application {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(25)
     }
 }
 
@@ -58,6 +58,8 @@ kotlin {
             "-Xmulti-dollar-interpolation", // prefixing a string with dollar signs to change the interpolation signifier
 //            "-Xdirect-java-actualization", // for multiplatform, actual classes implemented in java
             "-Xwhen-expressions=indy", // compile `when` expressions on types into invokedynamic (java 21+)
+            "-Xreturn-value-checker=full", // warn on unused return values
+            "-Xname-based-destructuring=complete", // use new destructuring
 
             "-Xwarning-level=NOTHING_TO_INLINE:disabled",
         )
