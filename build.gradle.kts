@@ -1,7 +1,7 @@
 @file:OptIn(ExperimentalKotlinGradlePluginApi::class)
 
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
-import org.jetbrains.kotlin.gradle.internal.config.LanguageFeature
+import org.jetbrains.kotlin.powerassert.gradle.PowerAssertCompilationFilter
 
 plugins {
     java
@@ -33,7 +33,7 @@ repositories {
 
 powerAssert {
     functions = listOf("kotlin.assert", "kotlin.require", "kotlin.check")
-    includedSourceSets = listOf("main")
+    compilationFilter = PowerAssertCompilationFilter.ALL
 }
 
 kotlin {
@@ -46,16 +46,7 @@ kotlin {
         ))
 
         freeCompilerArgs.addAll(
-            "-Xwhen-guards", // When guards: switch guards for kotlin
-            "-Xcontext-parameters", // the newer version of context receivers
-            "-Xnested-type-aliases", // type aliases meet inception
-            "-Xallow-reified-type-in-catch", // catching reified exceptions is a thing now
-            "-Xallow-contracts-on-more-functions", // operators, accessors, and "erased types" (???)
-            "-Xallow-condition-implies-returns-contracts", // (condition) implies returns()
-            "-Xallow-holdsin-contract", // a condition that "holds in" a lambda block
             "-Xcontext-sensitive-resolution", // enums can be referenced by names with a `when` enum condition, and similar
-            "-Xnon-local-break-continue", // `break` and `continue` in inline lambdas
-            "-Xmulti-dollar-interpolation", // prefixing a string with dollar signs to change the interpolation signifier
 //            "-Xdirect-java-actualization", // for multiplatform, actual classes implemented in java
             "-Xwhen-expressions=indy", // compile `when` expressions on types into invokedynamic (java 21+)
             "-Xreturn-value-checker=full", // warn on unused return values
