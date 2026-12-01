@@ -3,18 +3,18 @@ package sschr15.aocsolutions
 import sschr15.aocsolutions.util.*
 
 /**
- * AOC 2025 [Day 1](https://adventofcode.com/2025/day/1)
- * Challenge: What a complicated way to retrieve a password, from a combination lock of all things
+ * AOC 2026 [Day 1](https://adventofcode.com/2026/day/1)
+ * Challenge: this is like the 50th time the elves have lost track of inventory. are they alright?
  */
 object Day1 : Challenge {
-    override fun solve() = challenge(2025, 1) {
+    override fun solve() = challenge(2026, 1) {
 //        test()
 
         part1 {
-            //TODO
+            inputLines.ints().counts().entries.sortedByDescending { it.value }.take(3).map { it.key }.mul()
         }
         part2 {
-            //TODO
+            inputLines.ints().counts().entries.sortedBy { it.value }.take(3).map { it.key }.mul()
         }
     }
 
