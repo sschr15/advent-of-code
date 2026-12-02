@@ -51,6 +51,7 @@ kotlin {
             "-Xwhen-expressions=indy", // compile `when` expressions on types into invokedynamic (java 21+)
             "-Xreturn-value-checker=full", // warn on unused return values
             "-Xname-based-destructuring=complete", // use new destructuring
+            "-Xcollection-literals", // allow [] syntax anywhere
 
             "-Xwarning-level=NOTHING_TO_INLINE:disabled",
         )
@@ -75,6 +76,9 @@ dependencies {
     implementation("org.jsoup:jsoup:1.15.3")
     implementation("com.sschr15.z3kt:z3kt-jvm:0.6.0")
     implementation(files("com.microsoft.z3.jar"))
+    implementation("ca.weblite:java-objc-bridge:1.3.0")
+    implementation("com.github.hypfvieh:dbus-java-core:5.2.2")
+    implementation("com.github.hypfvieh:dbus-java-transport-native-unixsocket:5.2.2")
 }
 
 tasks {

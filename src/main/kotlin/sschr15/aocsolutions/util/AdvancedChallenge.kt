@@ -39,7 +39,10 @@ object AdvancedChallenge {
             val (value, duration) = measureTimedValue { part.block() }
             val finalResult = part._res ?: value
             println("Part 1: $finalResult (calculated in $duration)")
-            copyToClipboard(finalResult.toString(), _test)
+//            copyToClipboard(finalResult.toString(), _test)
+            if (!_test) {
+                finalResult.toString().copyToClipboard()
+            }
         }
 
         fun part2(block: ChallengePart.() -> Any?) {
@@ -51,7 +54,10 @@ object AdvancedChallenge {
             val finalResult = part._res ?: value
             if (finalResult != "Some other result" && finalResult != Unit) {
                 println("Part 2: $finalResult (calculated in $duration)")
-                copyToClipboard(finalResult.toString(), _test)
+//                copyToClipboard(finalResult.toString(), _test)
+                if (!_test) {
+                    finalResult.toString().copyToClipboard()
+                }
             }
         }
 
@@ -64,22 +70,22 @@ object AdvancedChallenge {
         }
     }
 
-    @PublishedApi
-    internal fun copyToClipboard(text: String, test: Boolean) {
-        if (System.getProperty("aoc.clipboard.skip") == "true" || test) return
-
-        val copyUtility = System.getProperty("aoc.clipboard.cli")
-        if (copyUtility == null) {
-            val clipboard = Toolkit.getDefaultToolkit().systemClipboard
-            val selection = StringSelection(text)
-            clipboard.setContents(selection, selection)
-        } else {
-            val process = ProcessBuilder(copyUtility)
-                .start()
-            process.outputStream.bufferedWriter().use { it.write(text) }
-            process.waitFor()
-        }
-    }
+//    @PublishedApi
+//    internal fun copyToClipboard(text: String, test: Boolean) {
+//        if (System.getProperty("aoc.clipboard.skip") == "true" || test) return
+//
+//        val copyUtility = System.getProperty("aoc.clipboard.cli")
+//        if (copyUtility == null) {
+//            val clipboard = Toolkit.getDefaultToolkit().systemClipboard
+//            val selection = StringSelection(text)
+//            clipboard.setContents(selection, selection)
+//        } else {
+//            val process = ProcessBuilder(copyUtility)
+//                .start()
+//            process.outputStream.bufferedWriter().use { it.write(text) }
+//            process.waitFor()
+//        }
+//    }
 
     class ChallengePart(
         val inputLines: List<String>,
