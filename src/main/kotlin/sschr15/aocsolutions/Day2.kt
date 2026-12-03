@@ -4,7 +4,7 @@ import sschr15.aocsolutions.util.*
 
 /**
  * AOC 2026 [Day 2](https://adventofcode.com/2026/day/2)
- * Challenge: TODO
+ * Challenge: this farm sure likes its rainbow. the robot doesn't care though.
  */
 object Day2 : Challenge {
     override fun solve() = challenge(2026, 2) {

@@ -27,6 +27,7 @@ private fun copyWithObjectiveC(text: String): Unit = with(Client.getInstance()) 
 }
 
 fun String.copyToClipboard() {
+    if (java.lang.Boolean.getBoolean("aoc.clipboard.skip")) return
     when {
         System.getProperty("aoc.clipboard.cli") != null -> copyWithCommandStdin(System.getProperty("aoc.clipboard.cli"), this)
         "mac" in System.getProperty("os.name").lowercase() -> copyWithObjectiveC(this)

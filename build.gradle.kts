@@ -7,8 +7,8 @@ plugins {
     java
     // if kotlin is so good why isn't there a kotlin 2
     // oh, it's here
-    kotlin("jvm") version "2.5.0-RC2"
-    kotlin("plugin.power-assert") version "2.5.0-RC2"
+    kotlin("jvm") version "2.5.0"
+    kotlin("plugin.power-assert") version "2.5.0"
     id("com.sschr15.chekt") version "0.3.2"
     application
 }
@@ -47,11 +47,15 @@ kotlin {
 
         freeCompilerArgs.addAll(
             "-Xcontext-sensitive-resolution", // enums can be referenced by names with a `when` enum condition, and similar
-//            "-Xdirect-java-actualization", // for multiplatform, actual classes implemented in java
-            "-Xwhen-expressions=indy", // compile `when` expressions on types into invokedynamic (java 21+)
             "-Xreturn-value-checker=full", // warn on unused return values
-            "-Xname-based-destructuring=complete", // use new destructuring
+            "-Xname-based-destructuring=complete", // use new destructuring (name, thing) / [pos1, pos2]
             "-Xcollection-literals", // allow [] syntax anywhere
+            "-Xcompanion-blocks-and-extensions", // companion { } and companion fun options
+            "-Xeager-lambda-analysis", // what
+            "-Xexplicit-context-arguments", // passing context parameters by name
+            "-Xfull-value-classes", // better value classes
+            "-Xlocal-type-aliases", // typealias my beloved but in function bodies and things
+            "-Xstrict-equality-for-structural-classes", // extra warnings from trying to `equals` mutually exclusive types
 
             "-Xwarning-level=NOTHING_TO_INLINE:disabled",
         )
