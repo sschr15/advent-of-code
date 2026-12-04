@@ -142,12 +142,12 @@ fun List<String>.ints() = map(String::toInt)
 fun List<String>.longs() = map(String::toLong)
 fun List<String>.csv() = map { it.split(",") }
 
-class Grid<T> private constructor(private val data: MutableList<MutableList<T>>) : Iterable<Iterable<T>> {
+class Grid<T> @PublishedApi internal constructor(@PublishedApi internal val data: Array<Array<T>>) : Iterable<Iterable<T>> {
     val height: Int = data.size
     val width: Int = data.firstOrNull()?.size ?: 0
 
     fun getRow(row: Int) = data[row]
-    fun getColumn(col: Int) = data.map { it[col] }.toMutableList()
+    fun getColumn(col: Int) = data.map { it[col] }
 
     operator fun get(x: Int, y: Int) = data[y][x]
     operator fun get(point: AbstractPoint) = data[point.y()][point.x()]
@@ -178,10 +178,10 @@ class Grid<T> private constructor(private val data: MutableList<MutableList<T>>)
         row.mapIndexed { x, value -> Point(x, y) to value }
     }.toMap()
 
-    fun <V> mapValues(transform: (T) -> V) = Grid(data.map { it.map(transform).toMutableList() }.toMutableList())
+    inline fun <reified V> mapValues(transform: (T) -> V) = Grid(data.map { it.map(transform).toTypedArray() }.toTypedArray())
 
-    fun columns(): List<List<T>> = (0 until width).map { getColumn(it) }
-    fun rows(): List<List<T>> = data
+//    fun columns(): List<List<T>> = (0 until width).map { getColumn(it) }
+//    fun rows(): List<List<T>> = data
 
     override fun toString(): String {
         val allStrings = data.map { it.map { t -> t.toString() } }
@@ -191,18 +191,15 @@ class Grid<T> private constructor(private val data: MutableList<MutableList<T>>)
     }
 
     init {
-        // remove empty rows because who knows what the input will be
-        data.removeAll { it.isEmpty() }
-
         // ensure that the grid is rectangular
         require(data.all { it.size == data[0].size }) { "Grid must be rectangular" }
     }
 
     companion object {
-        operator fun <E> invoke(data: List<List<E>> = listOf()) = Grid(data.map { it.toMutableList() }.toMutableList())
+        inline operator fun <reified E> invoke(data: List<List<E>> = listOf()) = Grid(data.map { it.toTypedArray() }.toTypedArray())
 
         inline operator fun <reified E> invoke(width: Int, height: Int, defaultValue: E) =
-            invoke(Array(height) { Array(width) { defaultValue }.toMutableList() }.toMutableList())
+            Grid(Array(height) { Array(width) { defaultValue } })
 
         /**
          * Get the neighboring points of a given point
@@ -242,10 +239,23 @@ class Grid<T> private constructor(private val data: MutableList<MutableList<T>>)
         }
     }
 
-    override fun iterator(): Iterator<Iterable<T>> = data.iterator()
+    override fun iterator(): Iterator<Iterable<T>> = object : Iterator<Iterable<T>> {
+        var row = 0
+        override fun next(): Iterable<T> {
+            return getRow(row).asIterable()
+        }
+
+        override fun hasNext(): Boolean {
+            return row < height
+        }
+    }
 }
 
-fun <T> Iterable<Iterable<T>>.toGrid() = Grid(this.toList().map { it.toList() })
+inline fun <T> Grid<T>.pointsMatching(block: (T) -> Boolean) = buildList {
+    for (y in 0..<height) for (x in 0..<width) if (block(get(x, y))) add(Point(x, y))
+}
+
+inline fun <reified T> Iterable<Iterable<T>>.toGrid() = Grid(this.toList().map { it.toList() })
 
 fun Point.neighborsIn(grid: Grid<*>, includeDiagonals: Boolean = false, searchDistance: Int = 1) =
     Grid.getNeighboringPoints(this, includeDiagonals, searchDistance).filter { it in grid }
