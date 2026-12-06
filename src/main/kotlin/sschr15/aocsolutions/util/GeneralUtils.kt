@@ -25,8 +25,11 @@ interface Challenge {
     fun solve(): Duration
 }
 
-sealed class Direction {
-    abstract fun mod(point: AbstractPoint): Point
+enum class Direction(val mod: (AbstractPoint) -> Point) {
+    North(AbstractPoint::up),
+    East(AbstractPoint::right),
+    South(AbstractPoint::down),
+    West(AbstractPoint::left);
 
     fun turnLeft() = when (this) {
         North -> West
@@ -49,24 +52,10 @@ sealed class Direction {
         East -> West
     }
 
-    object North : Direction() {
-        override fun mod(point: AbstractPoint) = point.up()
-    }
-
-    object South : Direction() {
-        override fun mod(point: AbstractPoint) = point.down()
-    }
-
-    object West : Direction() {
-        override fun mod(point: AbstractPoint) = point.left()
-    }
-
-    object East : Direction() {
-        override fun mod(point: AbstractPoint) = point.right()
-    }
-
     override fun toString() = this::class.simpleName!![0].toString()
 }
+
+operator fun AbstractPoint.plus(direction: Direction) = direction.mod(this)
 
 /**
  * Get a challenge's file
