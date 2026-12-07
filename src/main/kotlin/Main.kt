@@ -34,28 +34,6 @@ fun main() {
                         val length = challenge.solve()
                         println("Day $day took $length")
                     }
-                } else {
-                    // Python! because i'm trying to polyglot my way to victory
-                    val path = Path("src/main/python/day${day}.py")
-                    if (path.exists()) {
-                        @Suppress("BlockingMethodInNonBlockingContext")
-                        runCatching(day) {
-                            val process = ProcessBuilder("python", path.toString())
-                                .redirectOutput(ProcessBuilder.Redirect.PIPE)
-                                .redirectError(ProcessBuilder.Redirect.PIPE)
-                                .start()
-
-                            process.waitFor()
-                            val output = process.inputStream.bufferedReader().readText()
-                            val error = process.errorStream.bufferedReader().readText()
-                            if (process.exitValue() != 0) {
-                                throw Exception("Python process exited with code ${process.exitValue()}: $error")
-                            } else {
-                                println(output)
-                            }
-                        }
-                    }
-                    // else the file just doesn't exist, so we don't care
                 }
             }
 

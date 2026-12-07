@@ -97,6 +97,7 @@ object Day6 : Challenge {
                 }
             }
 
+            // figure out which way the grid is compared to which way it's supposed to be
             val one = Point(47, 30)
             val two = Point(29, 59)
 
@@ -108,6 +109,7 @@ object Day6 : Challenge {
             }
             check(xScale.absoluteValue == 1 && yScale.absoluteValue == 1)
 
+            // solve the darn thing
             val (dx = x, dy = y) = visited[2026]!! - visited[1]!!
             val fixedDelta = Point(dx * xScale, dy * yScale)
             val (x, y) = one + fixedDelta
