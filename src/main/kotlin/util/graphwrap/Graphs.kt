@@ -86,6 +86,7 @@ fun <T> weightedUndirectedGraphOf(vararg vertices: T): WeightedGraph<T> =
  * @param to The ending vertex of the edge.
  * @param weight The weight of the edge.
  */
+@IgnorableReturnValue
 fun <T> Graph<T>.addEdge(from: T, to: T, weight: Double) = Graphs.addEdge(this, from, to, weight)
 
 /**
@@ -94,6 +95,7 @@ fun <T> Graph<T>.addEdge(from: T, to: T, weight: Double) = Graphs.addEdge(this, 
  * @param from The source vertex to add and connect.
  * @param to The target vertex to add and connect.
  */
+@IgnorableReturnValue
 fun <T> Graph<T>.addAndConnectVertices(from: T, to: T) = Graphs.addEdgeWithVertices(this, from, to)
 
 /**
@@ -103,6 +105,7 @@ fun <T> Graph<T>.addAndConnectVertices(from: T, to: T) = Graphs.addEdgeWithVerti
  * @param to the ending vertex of the edge to be added.
  * @param weight the weight of the edge connecting the vertices.
  */
+@IgnorableReturnValue
 fun <T> Graph<T>.addAndConnectVertices(from: T, to: T, weight: Double) = Graphs.addEdgeWithVertices(this, from, to, weight)
 
 /**
@@ -111,6 +114,7 @@ fun <T> Graph<T>.addAndConnectVertices(from: T, to: T, weight: Double) = Graphs.
  * @param other The graph whose structure and data should be copied.
  * @return `true` if the graph was modified as a result of this operation.
  */
+@IgnorableReturnValue
 fun <T> Graph<T>.copyFrom(other: Graph<T>) = Graphs.addGraph(this.uncheckedCast(), other)
 
 /**
@@ -119,6 +123,7 @@ fun <T> Graph<T>.copyFrom(other: Graph<T>) = Graphs.addGraph(this.uncheckedCast(
  * @param vertices The collection of vertices to add to the graph.
  * @return `true` if the graph was modified as a result of this operation.
  */
+@IgnorableReturnValue
 fun <T> Graph<T>.addAllVertices(vertices: Collection<T>) = Graphs.addAllVertices(this, vertices)
 
 /**

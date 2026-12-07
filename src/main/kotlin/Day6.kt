@@ -12,7 +12,7 @@ import kotlin.to
 
 /**
  * AOC 2026 [Day 6](https://adventofcode.com/2026/day/6)
- * Challenge: 
+ * Challenge: quite literally grid day, but without any grids needed. who knew the elves had the same cable management problems as the rest of us?
  */
 object Day6 : Challenge {
     override fun solve() = challenge(2026, 6) {
@@ -32,6 +32,7 @@ object Day6 : Challenge {
 
             check(graph.vertexSet().all { graph.edgesOf(it).size in 2..4 })
             check(graph.vertexSet().count { graph.edgesOf(it).size == 2 } == 4)
+
             val graph = graphOf<LightId>().also { it.copyFrom(graph) }
 
             while (graph.vertexSet().size > 1) {

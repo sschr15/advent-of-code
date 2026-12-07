@@ -14,7 +14,7 @@ class SpeedyGrid(val width: Int, val height: Int) {
 
 /**
  * AOC 2026 [Day 3](https://adventofcode.com/2026/day/3)
- * Challenge: TODO
+ * Challenge: those "afforestation" protocols sure love having squares for trees
  */
 object Day3 : Challenge {
     override fun solve() = challenge(2026, 3) {

@@ -26,7 +26,7 @@ sealed interface Button {
 
 /**
  * AOC 2026 [Day 5](https://adventofcode.com/2026/day/5)
- * Challenge: TODO
+ * Challenge: oh no this is giving me flashbacks of that robot button puzzle. all i want is some instant ramen
  */
 object Day5 : Challenge {
     override fun solve() = challenge(2026, 5) {

@@ -4,7 +4,7 @@ import sschr15.aocsolutions.util.*
 
 /**
  * AOC 2026 [Day 4](https://adventofcode.com/2026/day/4)
- * Challenge: TODO
+ * Challenge: illegible barcodes are cool. why match exactly when it probably doesn't matter
  */
 object Day4 : Challenge {
     override fun solve() = challenge(2026, 4) {
