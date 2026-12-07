@@ -8,7 +8,6 @@ import sschr15.aocsolutions.util.graphwrap.addAndConnectVertices
 import sschr15.aocsolutions.util.graphwrap.copyFrom
 import sschr15.aocsolutions.util.graphwrap.getNeighborsOf
 import sschr15.aocsolutions.util.graphwrap.graphOf
-import kotlin.math.absoluteValue
 import kotlin.to
 
 /**
@@ -42,19 +41,16 @@ object Day6 : Challenge {
             graph.vertexSet().single()
         }
         part2 {
-            // my p2 solution failed miserably, let's make the whole grid!
-            val baseGrid = Grid(5000, 5000, -1)
             val start = graph.vertexSet().first { graph.edgesOf(it).size == 2 }
-            baseGrid[0, 0] = start
             val visited = mutableMapOf(start to Point.origin)
 
+            // walk the perimeter
             var current = graph.getNeighborsOf(start).first()
             var currentPosition = Point(1, 0)
             var direction = Direction.East
             var maxSize by setOnce<Point>()
             while (current != start) {
                 visited[current] = currentPosition
-                baseGrid[currentPosition] = current
                 if (graph.getNeighborsOf(current).size == 2) {
                     // corner
                     direction = direction.turnRight()
@@ -65,12 +61,6 @@ object Day6 : Challenge {
                 currentPosition += direction
                 current = graph.getNeighborsOf(current).singleOrNull { it !in visited && graph.edgesOf(it).size <= 3 } ?: break
             }
-
-            val width = maxSize.x + 1
-            val height = maxSize.y + 1
-
-            // (cleanup: recreate grid to real size)
-            val grid = Grid(List(height) { y -> List(width) { x -> baseGrid[x, y] } })
 
             // outside completed, work inwards now
             typealias KnownNeighborCount = Int
@@ -89,9 +79,7 @@ object Day6 : Challenge {
                 val possiblyPossiblePoints = knownNeighborPoints.flatMapTo(mutableSetOf()) { it.neighbors() }
                 val possiblePoints = possiblyPossiblePoints.filter { p -> knownNeighborPoints.all { p in it.neighbors() } }
                 check(possiblePoints.size <= 2)
-                val thePoint = possiblePoints.single { grid[it] == -1 }
-                grid[thePoint] = next
-                visited[next] = thePoint
+                visited[next] = possiblePoints.single { it !in visited.values }
                 for (neighbor in graph.getNeighborsOf(next)) {
                     entries[neighbor]?.let { it.decreaseKey(it.key + 1) }
                 }
@@ -101,18 +89,20 @@ object Day6 : Challenge {
             val one = Point(47, 30)
             val two = Point(29, 59)
 
-            @Suppress("DestructuringDeclaration") 
-            (val xScale = x, val yScale = y) = run {
-                val delta = visited[2]!! - visited[1]!!
-                val expectedDelta = two - one
-                Point(delta.x / expectedDelta.x, delta.y / expectedDelta.y)
-            }
-            check(xScale.absoluteValue == 1 && yScale.absoluteValue == 1)
+            val transforms = listOf<(Point) -> Point>(
+                { it },
+                { (x, y) -> Point(x, -y) },
+                { (x, y) -> Point(-x, y) },
+                { (x, y) -> Point(-x, -y) },
+                { (x, y) -> Point(y, x) },
+                { (x, y) -> Point(y, -x) },
+                { (x, y) -> Point(-y, x) },
+                { (x, y) -> Point(-y, -x) },
+            )
+            val transform = transforms.single { it(visited[2]!! - visited[1]!!) == two - one }
 
-            // solve the darn thing
-            val (dx = x, dy = y) = visited[2026]!! - visited[1]!!
-            val fixedDelta = Point(dx * xScale, dy * yScale)
-            val (x, y) = one + fixedDelta
+            // all done!
+            val (x, y) = transform(visited[2026]!! - visited[1]!!) + one
             "$x,$y"
         }
     }
