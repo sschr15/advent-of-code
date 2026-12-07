@@ -132,6 +132,10 @@ fun List<String>.longs() = map(String::toLong)
 fun List<String>.csv() = map { it.split(",") }
 
 class Grid<T> @PublishedApi internal constructor(@PublishedApi internal val data: Array<Array<T>>) : Iterable<Iterable<T>> {
+    init {
+        require(data.map { it.size }.distinct().size == 1)
+    }
+
     val height: Int = data.size
     val width: Int = data.firstOrNull()?.size ?: 0
 
@@ -178,6 +182,9 @@ class Grid<T> @PublishedApi internal constructor(@PublishedApi internal val data
         val paddedStrings = allStrings.map { it.map { s -> s.padEnd(longestLength) } }
         return paddedStrings.joinToString("\n") { it.joinToString("") }
     }
+
+    override fun equals(other: Any?) = other is Grid<T> && data.contentDeepEquals(other.data)
+    override fun hashCode() = data.contentDeepHashCode()
 
     init {
         // ensure that the grid is rectangular
@@ -239,6 +246,14 @@ class Grid<T> @PublishedApi internal constructor(@PublishedApi internal val data
         }
     }
 }
+
+inline fun <reified T> Grid<T>.clockwise() = Grid(Array(width) { newY -> Array(height) { newX ->
+    val oldX = newY
+    val oldY = height - 1 - newX
+    get(oldX, oldY)
+} })
+
+inline fun <reified T> Grid<T>.verticalFlip() = Grid(Array(height) { data[height - 1 - it].copyOf() })
 
 inline fun <T> Grid<T>.pointsMatching(block: (T) -> Boolean) = buildList {
     for (y in 0..<height) for (x in 0..<width) if (block(get(x, y))) add(Point(x, y))

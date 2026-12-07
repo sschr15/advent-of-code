@@ -83,6 +83,7 @@ dependencies {
     implementation("ca.weblite:java-objc-bridge:1.3.0")
     implementation("com.github.hypfvieh:dbus-java-core:5.2.2")
     implementation("com.github.hypfvieh:dbus-java-transport-native-unixsocket:5.2.2")
+    testImplementation(kotlin("test"))
 }
 
 tasks {
@@ -97,5 +98,9 @@ tasks {
         description = "Run SolutionTimer, benchmarking every solution"
         mainClass = "sschr15.aocsolutions.SolutionTimer"
         classpath = sourceSets["main"].runtimeClasspath
+    }
+
+    test {
+        useJUnitPlatform()
     }
 }

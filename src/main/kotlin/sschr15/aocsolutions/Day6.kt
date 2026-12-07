@@ -1,22 +1,14 @@
 package sschr15.aocsolutions
 
-import com.sschr15.chekt.abs
-import com.sschr15.z3kt.*
 import org.jheaps.AddressableHeap
 import org.jheaps.tree.FibonacciHeap
 import sschr15.aocsolutions.util.*
 import sschr15.aocsolutions.util.graphwrap.UnweightedGraph
 import sschr15.aocsolutions.util.graphwrap.addAndConnectVertices
-import sschr15.aocsolutions.util.graphwrap.breadthFirstSearch
 import sschr15.aocsolutions.util.graphwrap.copyFrom
-import sschr15.aocsolutions.util.graphwrap.dijkstraManyToMany
 import sschr15.aocsolutions.util.graphwrap.getNeighborsOf
 import sschr15.aocsolutions.util.graphwrap.graphOf
-import sschr15.aocsolutions.util.graphwrap.toDot
-import java.util.ArrayDeque
-import java.util.Queue
-import kotlin.io.path.Path
-import kotlin.io.path.writeText
+import kotlin.math.absoluteValue
 import kotlin.to
 
 /**
@@ -74,8 +66,11 @@ object Day6 : Challenge {
                 current = graph.getNeighborsOf(current).singleOrNull { it !in visited && graph.edgesOf(it).size <= 3 } ?: break
             }
 
+            val width = maxSize.x + 1
+            val height = maxSize.y + 1
+
             // (cleanup: recreate grid to real size)
-            val grid = Grid(List(maxSize.y + 1) { y -> List(maxSize.x + 1) { x -> baseGrid[x, y] } })
+            val grid = Grid(List(height) { y -> List(width) { x -> baseGrid[x, y] } })
 
             // outside completed, work inwards now
             typealias KnownNeighborCount = Int
@@ -102,18 +97,21 @@ object Day6 : Challenge {
                 }
             }
 
-            val maxX = maxSize.x + 1
-            val maxY = maxSize.y + 1
-            when (val point = visited[1]) {
-                //TODO actually solve this...?
-                Point(47, 30) -> visited[2026]
-                Point(30, 47) -> visited[2026]?.let { (x, y) -> Point(y, x) }
-                Point(maxX - 47, maxY - 30) -> visited[2026]?.let { (x, y) -> Point(maxX - x, maxY - y) }
-                Point(maxX - 30, maxY - 47) -> visited[2026]?.let { (x, y) -> Point(maxX - y, maxY - x) }
-                else -> {
-                    error("what? $point")
-                }
+            val one = Point(47, 30)
+            val two = Point(29, 59)
+
+            @Suppress("DestructuringDeclaration") 
+            (val xScale = x, val yScale = y) = run {
+                val delta = visited[2]!! - visited[1]!!
+                val expectedDelta = two - one
+                Point(delta.x / expectedDelta.x, delta.y / expectedDelta.y)
             }
+            check(xScale.absoluteValue == 1 && yScale.absoluteValue == 1)
+
+            val (dx = x, dy = y) = visited[2026]!! - visited[1]!!
+            val fixedDelta = Point(dx * xScale, dy * yScale)
+            val (x, y) = one + fixedDelta
+            "$x,$y"
         }
     }
 
