@@ -352,10 +352,11 @@ fun <T> Iterable<T>.counts(): Map<T, Int> = groupingBy { it }.eachCount()
 
 class DefaultMap<K, V> internal constructor(
     private val map: MutableMap<K, V>,
+    private val add: Boolean = false,
     private val defaultValue: V = USE_FUNCTION as V,
     private val defaultFunction: (K) -> V = { defaultValue },
 ) : MutableMap<K, V> by map {
-    override operator fun get(key: K): V = map[key] ?: if (defaultValue != USE_FUNCTION) defaultValue else defaultFunction(key)
+    override operator fun get(key: K): V = map[key] ?: if (defaultValue !== USE_FUNCTION) defaultValue else defaultFunction(key).also { if (add) put(key, it) }
     override fun getOrDefault(key: K, defaultValue: V) = map.getOrDefault(key, defaultValue)
 
     companion object {
@@ -364,7 +365,7 @@ class DefaultMap<K, V> internal constructor(
 }
 
 fun <K, V> Map<K, V>.default(default: V): DefaultMap<K, V> = DefaultMap(toMutableMap(), defaultValue = default)
-fun <K, V> Map<K, V>.default(default: (K) -> V): DefaultMap<K, V> = DefaultMap(toMutableMap(), defaultFunction = default)
+fun <K, V> Map<K, V>.default(add: Boolean, default: (K) -> V): DefaultMap<K, V> = DefaultMap(toMutableMap(), defaultFunction = default, add = true)
 fun <K, V> Map<K, V>.default(default: () -> V): DefaultMap<K, V> = DefaultMap(toMutableMap()) { default() }
 fun <K, V> defaultMap(default: V, vararg pairs: Pair<K, V>) = mutableMapOf(*pairs).default(default)
 
