@@ -1,10 +1,7 @@
 package sschr15.aocsolutions
 
-import com.microsoft.z3.Global
 import com.sschr15.z3kt.*
-import org.jgrapht.graph.DefaultDirectedGraph
 import sschr15.aocsolutions.util.*
-import java.util.function.Supplier
 
 /**
  * AOC 2026 [Day 7](https://adventofcode.com/2026/day/7)

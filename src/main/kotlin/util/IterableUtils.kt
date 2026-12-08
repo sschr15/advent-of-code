@@ -167,6 +167,11 @@ val IntRange.range get() = last - first + 1
 val LongRange.range get() = last - first + 1
 val CharRange.range get() = last - first + 1
 
+operator fun IntRange.plus(offset: Int) = IntRange(start + offset, endInclusive + offset)
+operator fun LongRange.plus(offset: Int) = LongRange(start + offset, endInclusive + offset)
+operator fun IntRange.plus(offset: Long) = LongRange(start + offset, endInclusive + offset)
+operator fun LongRange.plus(offset: Long) = LongRange(start + offset, endInclusive + offset)
+
 val ClosedFloatingPointRange<Float>.range get() = endInclusive - start
 @get:JvmName("doubleRange")
 val ClosedFloatingPointRange<Double>.range get() = endInclusive - start
@@ -222,7 +227,7 @@ class EmptyCollection<T> : List<T>, Set<T>, Sequence<T>, Flow<T> {
     override suspend fun collect(collector: FlowCollector<T>) = Unit
 
     companion object {
-        val instance = EmptyCollection<Any?>()
+        val instance = EmptyCollection<Nothing>()
     }
 }
 
