@@ -185,3 +185,5 @@ fun <T> Graph<T>.connectFromAll(vertex: T, vertices: Collection<T>) = Graphs.add
  */
 val <T> Graph<T>.vertexIndices: VertexToIntegerMapping<T>
     get() = Graphs.getVertexToIntegerMapping(this)
+
+fun <V, E> JGraph<V, E>.oppositeOf(vertex: V, edge: E): V = Graphs.getOppositeVertex(this, edge, vertex)

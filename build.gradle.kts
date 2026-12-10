@@ -30,6 +30,7 @@ java {
 repositories {
     mavenLocal()
     mavenCentral()
+    maven("https://maven.fabricmc.net")
 }
 
 powerAssert {
@@ -85,7 +86,13 @@ dependencies {
     implementation("ca.weblite:java-objc-bridge:1.3.0")
     implementation("com.github.hypfvieh:dbus-java-core:5.2.2")
     implementation("com.github.hypfvieh:dbus-java-transport-native-unixsocket:5.2.2")
+    implementation("net.bytebuddy:byte-buddy:1.18.7")
+    implementation("net.bytebuddy:byte-buddy-agent:1.18.17")
     testImplementation(kotlin("test"))
+}
+
+configurations.configureEach {
+    resolutionStrategy.cacheDynamicVersionsFor(10, "seconds")
 }
 
 tasks {

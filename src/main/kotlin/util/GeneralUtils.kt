@@ -27,8 +27,8 @@ interface Challenge {
 
 enum class Direction(val mod: (AbstractPoint) -> Point) {
     North(AbstractPoint::up),
-    East(AbstractPoint::right),
     South(AbstractPoint::down),
+    East(AbstractPoint::right),
     West(AbstractPoint::left);
 
     fun turnLeft() = when (this) {

@@ -117,6 +117,7 @@ fun MutablePoint.move(direction: AbstractPoint.Direction) {
 /**
  * Move this point in the given direction.
  */
+@IgnorableReturnValue
 fun MutablePoint.move(direction: Direction) = when (direction) {
     Direction.North -> y--
     Direction.South -> y++
@@ -135,6 +136,7 @@ fun MutablePoint.moveBack(direction: AbstractPoint.Direction) {
 /**
  * Move this point in the opposite direction.
  */
+@IgnorableReturnValue
 fun MutablePoint.moveBack(direction: Direction) = when (direction) {
     Direction.North -> y++
     Direction.South -> y--
