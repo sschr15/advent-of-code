@@ -10,7 +10,7 @@ typealias BiggerPoint = Pair<BigInteger, BigInteger>
 
 fun <T> dijkstra(
     start: T,
-    getNeighbors: (T) -> List<T>,
+    getNeighbors: (T) -> Collection<T>,
     getCost: (T) -> Int,
 ): Map<T, Int> {
     data class Node(val value: T, val cost: Int)
@@ -43,7 +43,7 @@ fun <T> dijkstra(
  */
 fun <T> dijkstra(
     start: T,
-    getNeighbors: (T) -> List<T>,
+    getNeighbors: (T) -> Collection<T>,
     getCost: (T) -> Int,
     abort: (T, cost: Int) -> Boolean,
 ): Map<T, Int> {
@@ -72,6 +72,39 @@ fun <T> dijkstra(
     }
 
     return costs
+}
+
+fun <T> aStar(
+    start: T,
+    end: T,
+    getNeighbors: (T) -> Collection<T>,
+    getCost: (T, T) -> Int,
+    getHeuristic: (T, T) -> Int
+): List<T>? {
+    data class AStarNode(val path: List<T>, val cost: Int)
+
+    val visited = mutableSetOf<T>()
+    val costs = Object2IntOpenHashMap<T>()
+    val queue = PriorityQueue<AStarNode>(compareBy { (path, cost) -> cost + getHeuristic(path.last(), end) })
+    queue.add(AStarNode(listOf(start), 0))
+    costs.put(start, 0)
+
+    while (queue.isNotEmpty()) {
+        val (path, cost) = queue.poll()
+        val prev = path.last()
+        if (prev == end) return path
+        if (!visited.add(path.last())) continue
+
+        for (neighbor in getNeighbors(prev)) {
+            val newCost = cost + getCost(prev, neighbor)
+            if (newCost < costs.getOrDefault(neighbor as Any, Int.MAX_VALUE)) {
+                costs.put(neighbor, newCost)
+                queue.add(AStarNode(path + neighbor, newCost))
+            }
+        }
+    }
+
+    return null
 }
 
 fun shoelace(points: List<Point>): Int {

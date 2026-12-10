@@ -17,7 +17,7 @@ import kotlin.io.path.writeText
 
 /**
  * AOC 2026 [Day 9](https://adventofcode.com/2026/day/9)
- * Challenge: 
+ * Challenge: that's one strange circuit board
  */
 object Day9 : Challenge {
     override fun solve() = challenge(2026, 9) {
