@@ -10,7 +10,7 @@ plugins {
     kotlin("jvm") version "2.5.0"
     kotlin("plugin.power-assert") version "2.5.0"
     id("com.sschr15.chekt") version "0.3.2"
-//    id("com.sschr15.z3kt") version "0.1.0-SNAPSHOT"
+    id("com.sschr15.z3kt") version "0.1.0-SNAPSHOT"
     application
 }
 
@@ -80,9 +80,10 @@ dependencies {
     implementation("it.unimi.dsi:fastutil:8.5.18")
     implementation("org.jgrapht:jgrapht-core:1.5.2")
     implementation("org.jsoup:jsoup:1.15.3")
-    implementation("com.sschr15.z3kt:z3kt-jvm:0.6.0")
-    implementation(files("com.microsoft.z3.jar"))
+//    implementation("com.sschr15.z3kt:z3kt-jvm:0.6.0")
+//    implementation(files("com.microsoft.z3.jar"))
 //    implementation("com.sschr15.z3kt:z3kt:0.1.0-SNAPSHOT")
+    implementation(z3kt.z3)
     implementation("ca.weblite:java-objc-bridge:1.3.0")
     implementation("com.github.hypfvieh:dbus-java-core:5.2.2")
     implementation("com.github.hypfvieh:dbus-java-transport-native-unixsocket:5.2.2")

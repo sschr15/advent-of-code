@@ -1,5 +1,6 @@
 package sschr15.aocsolutions
 
+import com.microsoft.z3.*
 import com.sschr15.z3kt.*
 import sschr15.aocsolutions.util.*
 
@@ -8,6 +9,7 @@ import sschr15.aocsolutions.util.*
  * Challenge: TODO
  */
 object Day7 : Challenge {
+    @Suppress("KotlinConstantConditions", "EQUALITY_NOT_APPLICABLE")
     override fun solve() = challenge(2026, 7) {
 //        test()
 
@@ -17,7 +19,7 @@ object Day7 : Challenge {
             // not hooray it required reals which are notably not ints
             z3 {
                 val positions = mapOf<String, Pair<RealExpr, RealExpr>>()
-                    .default(add = true) { name -> mkRealConst("x-$name") to mkRealConst("y-$name") }
+                    .default(add = true) { name -> real("x-$name") to real("y-$name") }
 
                 val model = solve { 
                     for (line in inputLines) {
@@ -27,22 +29,22 @@ object Day7 : Challenge {
                             " is at " in line -> {
                                 val coords = line.substringAfterLast(' ').split(",").ints()
                                 val [x2, y2] = coords
-                                add(x eq x2)
-                                add(y eq y2)
+                                add(x == x2)
+                                add(y == y2)
                             } 
                             " from " in line -> {
                                 val [_, _, difference, _, target] = line.split(' ')
                                 val [dx, dy] = difference.split(",").ints()
                                 val [tx, ty] = positions[target]
-                                add(x eq tx + dx)
-                                add(y eq ty + dy)
+                                add(x == tx + dx)
+                                add(y == ty + dy)
                             }
                             " is between " in line -> {
                                 val [_, _, _, targetA, _, targetB] = line.split(' ')
                                 val [ax, ay] = positions[targetA]
                                 val [bx, by] = positions[targetB]
-                                add(x eq (ax + bx) / 2)
-                                add(y eq (ay + by) / 2)
+                                add(x == (ax + bx) / 2)
+                                add(y == (ay + by) / 2)
                             }
                         }
                     }
