@@ -7,7 +7,7 @@ import sschr15.aocsolutions.util.graphwrap.manyToMany
 
 /**
  * AOC 2026 [Day 10](https://adventofcode.com/2026/day/10)
- * Challenge:
+ * Challenge: these robots are too disturbing to the fabric of spacetime. let's put them in faraday cages!
  */
 object Day10 : Challenge {
     override fun solve() = challenge(2026, 10) {

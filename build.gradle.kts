@@ -11,6 +11,7 @@ plugins {
     kotlin("plugin.power-assert") version "2.5.0"
     id("com.sschr15.chekt") version "0.3.2"
     id("com.sschr15.z3kt") version "0.1.0-SNAPSHOT"
+    id("com.sschr15.ktasm") version "0.3.0-SNAPSHOT"
     application
 }
 
@@ -19,6 +20,10 @@ version = "1.0-SNAPSHOT"
 
 application {
     mainClass = "sschr15.aocsolutions.MainKt"
+}
+
+ktasm {
+    dumpBytecode = true
 }
 
 java {
@@ -31,6 +36,10 @@ repositories {
     mavenLocal()
     mavenCentral()
     maven("https://maven.fabricmc.net")
+    exclusiveContent { 
+        forRepository { maven("https://jitpack.io") }
+        filter { includeGroup("com.github.char") }
+    }
 }
 
 powerAssert {
@@ -89,6 +98,7 @@ dependencies {
     implementation("com.github.hypfvieh:dbus-java-transport-native-unixsocket:5.2.2")
     implementation("net.bytebuddy:byte-buddy:1.18.7")
     implementation("net.bytebuddy:byte-buddy-agent:1.18.17")
+    compileOnly("com.github.char:Koffee:3a78d8a437")
     testImplementation(kotlin("test"))
 }
 

@@ -6,7 +6,7 @@ import sschr15.aocsolutions.util.*
 
 /**
  * AOC 2026 [Day 7](https://adventofcode.com/2026/day/7)
- * Challenge: TODO
+ * Challenge: the elves, for "security reasons," don't know where they put their supplies
  */
 object Day7 : Challenge {
     @Suppress("KotlinConstantConditions", "EQUALITY_NOT_APPLICABLE")
