@@ -23,7 +23,7 @@ application {
 }
 
 ktasm {
-    dumpBytecode = true
+//    dumpBytecode = true
 }
 
 java {
@@ -36,10 +36,6 @@ repositories {
     mavenLocal()
     mavenCentral()
     maven("https://maven.fabricmc.net")
-    exclusiveContent { 
-        forRepository { maven("https://jitpack.io") }
-        filter { includeGroup("com.github.char") }
-    }
 }
 
 powerAssert {
@@ -89,16 +85,12 @@ dependencies {
     implementation("it.unimi.dsi:fastutil:8.5.18")
     implementation("org.jgrapht:jgrapht-core:1.5.2")
     implementation("org.jsoup:jsoup:1.15.3")
-//    implementation("com.sschr15.z3kt:z3kt-jvm:0.6.0")
-//    implementation(files("com.microsoft.z3.jar"))
-//    implementation("com.sschr15.z3kt:z3kt:0.1.0-SNAPSHOT")
     implementation(z3kt.z3)
     implementation("ca.weblite:java-objc-bridge:1.3.0")
     implementation("com.github.hypfvieh:dbus-java-core:5.2.2")
     implementation("com.github.hypfvieh:dbus-java-transport-native-unixsocket:5.2.2")
     implementation("net.bytebuddy:byte-buddy:1.18.7")
     implementation("net.bytebuddy:byte-buddy-agent:1.18.17")
-    compileOnly("com.github.char:Koffee:3a78d8a437")
     testImplementation(kotlin("test"))
 }
 

@@ -3,6 +3,7 @@
 package sschr15.aocsolutions.util
 
 import kotlinx.datetime.*
+import org.jetbrains.annotations.Debug
 import org.jsoup.Jsoup
 import java.io.BufferedReader
 import java.io.File
@@ -31,6 +32,8 @@ enum class Direction(val mod: (AbstractPoint) -> Point) {
     East(AbstractPoint::right),
     West(AbstractPoint::left);
 
+    val asPoint = mod(Point.origin)
+
     fun turnLeft() = when (this) {
         North -> West
         South -> East
@@ -52,7 +55,7 @@ enum class Direction(val mod: (AbstractPoint) -> Point) {
         East -> West
     }
 
-    override fun toString() = this::class.simpleName!![0].toString()
+    inline operator fun unaryMinus() = turnAround()
 }
 
 operator fun AbstractPoint.plus(direction: Direction) = direction.mod(this)

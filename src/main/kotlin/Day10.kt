@@ -69,9 +69,9 @@ object Day10 : Challenge {
                     },
                     getCost = { _, _, -> 1 },
                     getHeuristic = { bots, goals ->
-                        bots.zip(goals).maxOf { [bot, goal] -> dijkstras[goal]!![bot]!! }
+                        bots.zip(goals).maxOf { [bot, goal] -> dijkstras[goal]!![bot]!! }.toLong()
                     }
-                )?.size?.minus(1L)?.also { println("$i: $it") } ?: error("oh no")
+                )?.second?.minus(1L)?.also { println("$i: $it") } ?: error("oh no")
             }.mul()
         }
     }

@@ -1,6 +1,7 @@
 package sschr15.aocsolutions.util
 
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap
+import it.unimi.dsi.fastutil.objects.Object2LongOpenHashMap
 import java.math.BigInteger
 import java.util.*
 import kotlin.math.absoluteValue
@@ -78,13 +79,13 @@ fun <T> aStar(
     start: T,
     end: T,
     getNeighbors: (T) -> Collection<T>,
-    getCost: (T, T) -> Int,
-    getHeuristic: (T, T) -> Int
-): List<T>? {
-    data class AStarNode(val path: List<T>, val cost: Int)
+    getCost: (T, T) -> Long,
+    getHeuristic: (T, T) -> Long
+): Pair<List<T>, Long>? {
+    data class AStarNode(val path: List<T>, val cost: Long)
 
     val visited = mutableSetOf<T>()
-    val costs = Object2IntOpenHashMap<T>()
+    val costs = Object2LongOpenHashMap<T>()
     val queue = PriorityQueue<AStarNode>(compareBy { (path, cost) -> cost + getHeuristic(path.last(), end) })
     queue.add(AStarNode(listOf(start), 0))
     costs.put(start, 0)
@@ -92,12 +93,12 @@ fun <T> aStar(
     while (queue.isNotEmpty()) {
         val (path, cost) = queue.poll()
         val prev = path.last()
-        if (prev == end) return path
+        if (prev == end) return path to cost
         if (!visited.add(path.last())) continue
 
         for (neighbor in getNeighbors(prev)) {
             val newCost = cost + getCost(prev, neighbor)
-            if (newCost < costs.getOrDefault(neighbor as Any, Int.MAX_VALUE)) {
+            if (newCost < costs.getOrDefault(neighbor as Any, Long.MAX_VALUE)) {
                 costs.put(neighbor, newCost)
                 queue.add(AStarNode(path + neighbor, newCost))
             }
